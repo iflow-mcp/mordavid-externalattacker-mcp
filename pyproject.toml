@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_mordavid-externalattacker-mcp"
+version = "1.0.0"
+description = "Model Context Protocol (MCP) Server for External Attack Surface Management"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "fastmcp>=0.1.0",
+    "flask>=3.0.2",
+    "werkzeug>=3.0.1",
+    "aiohttp>=3.9.3",
+    "requests>=2.31.0",
+    "pyyaml>=6.0.0",
+    "packaging>=21.0",
+]
+
+[project.scripts]
+externalattacker-mcp = "external_attacker_mcp:mcp.run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+exclude = [
+    "*.pyc",
+    "__pycache__",
+    ".git",
+    ".github",
+    "templates",
+    "images",
+    "ExternalAttacker-App.py",
+]
